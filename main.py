@@ -28,6 +28,12 @@ def validate_label(text: str) -> str:
     if "\n" in label or "\r" in label:
         raise ValueError("warning label must be a single line")
 
+    if any(ord(char) < 32 or ord(char) == 127 for char in label):
+        raise ValueError("warning label must not contain control characters")
+
+    if "  " in label:
+        raise ValueError("warning label must use single spaces")
+
     if len(label) > MAX_CHARACTERS:
         raise ValueError("warning label exceeds the character limit")
 

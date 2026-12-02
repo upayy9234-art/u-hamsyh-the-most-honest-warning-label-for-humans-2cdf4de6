@@ -50,6 +50,12 @@ class WarningLabelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             main.validate_label(text)
 
+    def test_validation_rejects_control_characters_and_double_spaces(self) -> None:
+        with self.assertRaises(ValueError):
+            main.validate_label("Warning: humans\tforget rooms.")
+        with self.assertRaises(ValueError):
+            main.validate_label("Warning: humans  forget rooms.")
+
 
 if __name__ == "__main__":
     unittest.main()
